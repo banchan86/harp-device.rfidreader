@@ -10,3 +10,9 @@ obj
 Debug
 packages
 *.componentinfo.xml
+
+# Docs build artifacts and Bonsai environment
+/artifacts/
+**/.bonsai/Settings/
+**/.bonsai/Packages/
+**/.bonsai/Bonsai.exe*
