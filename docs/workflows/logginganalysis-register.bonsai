@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WorkflowBuilder Version="2.9.0"
+                 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                 xmlns:harp="clr-namespace:Bonsai.Harp;assembly=Bonsai.Harp"
+                 xmlns:p1="clr-namespace:Harp.RfidReader;assembly=Harp.RfidReader"
+                 xmlns="https://bonsai-rx.org/2018/workflow">
+  <Workflow>
+    <Nodes>
+      <Expression xsi:type="SubscribeSubject">
+        <Name>RfidReader Events</Name>
+      </Expression>
+      <Expression xsi:type="p1:FilterRegister">
+        <harp:Register xsi:type="p1:InboundDetectionId" />
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="harp:MessageWriter">
+          <harp:FileName>RfidReader_32.bin</harp:FileName>
+          <harp:Suffix>None</harp:Suffix>
+          <harp:Buffered>true</harp:Buffered>
+          <harp:Overwrite>false</harp:Overwrite>
+          <harp:FilterType>Include</harp:FilterType>
+          <harp:MessageType>Event</harp:MessageType>
+        </Combinator>
+      </Expression>
+    </Nodes>
+    <Edges>
+      <Edge From="0" To="1" Label="Source1" />
+      <Edge From="1" To="2" Label="Source1" />
+    </Edges>
+  </Workflow>
+</WorkflowBuilder>
