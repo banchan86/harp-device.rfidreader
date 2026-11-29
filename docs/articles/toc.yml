@@ -1,2 +1,18 @@
 - name: Introduction
 - href: ../index.md
+- name: Specs
+- href: device.md
+- name: Getting started
+- href: ports-connections.md
+- href: installation.md
+- href: bonsai.md
+- name: Examples
+- href: how-the-examples-work.md
+- href: detect-tags.md
+- href: match-tags.md
+- href: control-digital-output.md
+- href: configure-notifications.md
+- name: Data management
+- href: logging-analysis.md
+- name: Troubleshooting
+- href: errors.md
