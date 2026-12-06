@@ -1,2 +1,14 @@
 - name: Introduction
-- href: ../index.md
+  href: ../index.md
+- name: Hardware
+  href: hardware.md
+- name: Getting started
+  href: getting-started.md
+- name: Detecting tags
+  href: tag-detection.md
+- name: Matching tag IDs
+  href: tag-matching.md
+- name: Digital output
+  href: digital-output.md
+- name: Buzzer and LEDs
+  href: notifications.md
