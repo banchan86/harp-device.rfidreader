@@ -1,2 +1,16 @@
 - name: Introduction
-- href: ../index.md
+  href: ../index.md
+- name: Getting started
+  href: getting-started.md
+- name: Hardware overview
+  href: hardware.md
+- name: Compatible tags
+  href: tags.md
+- name: Detecting tags
+  href: tag-detection.md
+- name: Notifications
+  href: notifications.md
+- name: Digital output
+  href: digital-output.md
+- name: Tag matching
+  href: tag-matching.md
