@@ -3,7 +3,7 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/harp-tech/reflex-generator/main/schema/device.json
 device: RfidReader
 whoAmI: 2094
-firmwareVersion: "1.4"
+firmwareVersion: "1.5"
 hardwareTargets: "1.1"
 registers:
   InboundDetectionId: &detectionevent
