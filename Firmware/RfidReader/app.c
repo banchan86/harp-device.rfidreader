@@ -167,6 +167,47 @@ extern uint16_t buzzer_target_count;
 
 bool id_event_was_sent = false;
 
+/* The ISO11785 reader keeps sending the ID while the tag is in range and gives
+   no indication of when the tag leaves. The tag is considered to have left when
+   its ID is not received for this amount of time. */
+#define ISO_TAG_LEAVE_TIMEOUT_MS 1000
+
+uint64_t iso_tag_id = 0;
+uint16_t iso_tag_timeout_ms = 0;		// Different from 0 while iso_tag_id is in range
+
+static void iso_tag_leaved(void)
+{
+	iso_tag_timeout_ms = 0;
+	
+	app_regs.REG_TAG_ID_LEAVED = iso_tag_id;
+	core_func_send_event(ADD_REG_TAG_ID_LEAVED, true);
+}
+
+/* Returns false if the tag was already in range, which means it's not an arrival */
+bool iso_tag_read(uint64_t tag_id)
+{
+	if (iso_tag_timeout_ms)
+	{
+		if (tag_id == iso_tag_id)
+		{
+			iso_tag_timeout_ms = ISO_TAG_LEAVE_TIMEOUT_MS;
+			return false;
+		}
+		
+		/* A different tag was read, so the previous one is no longer there */
+		iso_tag_leaved();
+	}
+	
+	iso_tag_id = tag_id;
+	return true;
+}
+
+/* Starts tracking the tag given to the last iso_tag_read() */
+void iso_tag_arrived(void)
+{
+	iso_tag_timeout_ms = ISO_TAG_LEAVE_TIMEOUT_MS;
+}
+
 void notify(uint8_t notify_mask)
 {
 	if ((notify_mask & B_BUZZER) && (app_regs.REG_TIME_ON_BUZZER > 1))
@@ -257,6 +298,14 @@ void core_callback_t_1ms(void)
 				app_regs.REG_OUT = 0;
 				core_func_send_event(ADD_REG_OUT, true);
 			}
+		}
+	}
+	
+	if (iso_tag_timeout_ms)
+	{
+		if (--iso_tag_timeout_ms == 0)
+		{
+			iso_tag_leaved();
 		}
 	}
 	

@@ -74,6 +74,8 @@ extern uint8_t rxbuff_uart0[];
 extern uint16_t out0_timeout_ms;
 
 extern void notify(uint8_t notify_mask);
+extern bool iso_tag_read(uint64_t tag_id);
+extern void iso_tag_arrived(void);
 
 uint8_t reverse_byte(uint8_t num)
 {
@@ -180,6 +182,14 @@ ISR(TCD1_OVF_vect, ISR_NAKED)
  			uint64_t country_code = (app_regs.REG_TAG_ID_ARRIVED & 0xFFC000000000) >> 38;
 			 
 			app_regs.REG_TAG_ID_ARRIVED = country_code * 1000000000000 + id;
+			
+			/* The ID is sent repeatedly while the tag is in range, only the first is an arrival */
+			if (!iso_tag_read(app_regs.REG_TAG_ID_ARRIVED))
+			{
+				app_regs.REG_TAG_ID_ARRIVED = 0;
+				rxbuff_pointer = 0;
+				reti();
+			}
 		}
 		
 		/* Check for matching */
@@ -250,7 +260,13 @@ ISR(TCD1_OVF_vect, ISR_NAKED)
 			id_event_was_sent = true;
 			out0_timeout_ms = app_regs.REG_TAG_ID_ARRIVED_PERIOD;
 			notify(app_regs.REG_NOTIFICATIONS);
-		}		
+		}
+		
+		/* The arrival of an ISO11785 tag was reported, track it to report when it leaves */
+		if ((rxbuff_pointer == 30) && id_event_was_sent)
+		{
+			iso_tag_arrived();
+		}
 	}
 	
 	rxbuff_pointer = 0;	
