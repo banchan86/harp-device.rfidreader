@@ -112,13 +112,15 @@ ISR(TCD1_OVF_vect, ISR_NAKED)
 	
 	if (rxbuff_pointer == 16 || rxbuff_pointer == 30)
 	{
-		/* Check message start */
-		if (rxbuff_uart0[0] != 0x02) return;	// STX
-		
-		/* Check message termination */
-		if (rxbuff_uart0[rxbuff_pointer - 3] != 0x0D) return;	// CR
-		if (rxbuff_uart0[rxbuff_pointer - 2] != 0x0A) return;	// LF
-		if (rxbuff_uart0[rxbuff_pointer - 1] != 0x03) return;	// ETX
+		/* Check message start and termination */
+		if ((rxbuff_uart0[0] != 0x02) ||							// STX
+		    (rxbuff_uart0[rxbuff_pointer - 3] != 0x0D) ||	// CR
+		    (rxbuff_uart0[rxbuff_pointer - 2] != 0x0A) ||	// LF
+		    (rxbuff_uart0[rxbuff_pointer - 1] != 0x03))		// ETX
+		{
+			rxbuff_pointer = 0;
+			reti();
+		}
 		
 		/* Convert from ASCII */
 		for (uint8_t i = 1; i < rxbuff_pointer - 4 + 1; i++)
@@ -195,9 +197,8 @@ ISR(TCD1_OVF_vect, ISR_NAKED)
 				id_event_was_sent = true;
 				notify(app_regs.REG_NOTIFICATIONS);
 				out0_timeout_ms = app_regs.REG_TAG_MATCH0_OUT0_PERIOD;
-				return;				
 			}
-			if (app_regs.REG_TAG_ID_ARRIVED == app_regs.REG_TAG_MATCH1)
+			else if (app_regs.REG_TAG_ID_ARRIVED == app_regs.REG_TAG_MATCH1)
 			{
 				core_func_send_event(ADD_REG_TAG_ID_ARRIVED, (rxbuff_pointer == 16) ? false : true);
 				if (rxbuff_pointer == 30)
@@ -209,9 +210,8 @@ ISR(TCD1_OVF_vect, ISR_NAKED)
 				id_event_was_sent = true;
 				notify(app_regs.REG_NOTIFICATIONS);
 				out0_timeout_ms = app_regs.REG_TAG_MATCH1_OUT0_PERIOD;
-				return;
 			}
-			if (app_regs.REG_TAG_ID_ARRIVED == app_regs.REG_TAG_MATCH2)
+			else if (app_regs.REG_TAG_ID_ARRIVED == app_regs.REG_TAG_MATCH2)
 			{
 				core_func_send_event(ADD_REG_TAG_ID_ARRIVED, (rxbuff_pointer == 16) ? false : true);
 				if (rxbuff_pointer == 30)
@@ -223,9 +223,8 @@ ISR(TCD1_OVF_vect, ISR_NAKED)
 				id_event_was_sent = true;
 				notify(app_regs.REG_NOTIFICATIONS);
 				out0_timeout_ms = app_regs.REG_TAG_MATCH2_OUT0_PERIOD;
-				return;
 			}
-			if (app_regs.REG_TAG_ID_ARRIVED == app_regs.REG_TAG_MATCH3)
+			else if (app_regs.REG_TAG_ID_ARRIVED == app_regs.REG_TAG_MATCH3)
 			{
 				core_func_send_event(ADD_REG_TAG_ID_ARRIVED, (rxbuff_pointer == 16) ? false : true);
 				if (rxbuff_pointer == 30)
@@ -237,7 +236,6 @@ ISR(TCD1_OVF_vect, ISR_NAKED)
 				id_event_was_sent = true;
 				notify(app_regs.REG_NOTIFICATIONS);
 				out0_timeout_ms = app_regs.REG_TAG_MATCH3_OUT0_PERIOD;
-				return;
 			}
 		}
 		else

@@ -205,7 +205,10 @@ void uart0_rcv_byte_callback(uint8_t byte_received)
 		app_regs.REG_TAG_ID_ARRIVED = 0;
 	}
 	
-	rxbuff_uart0[rxbuff_pointer++] = byte_received;
+	/* Discard bytes that don't fit, they can't belong to a valid message */
+	if (rxbuff_pointer < UART0_RXBUFSIZ)
+		rxbuff_uart0[rxbuff_pointer++] = byte_received;
+	
 	TCD1_CNT = 0;
 }
 
