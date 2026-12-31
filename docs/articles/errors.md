@@ -22,9 +22,17 @@ A: One possible reason is that the tag does not match the [RFID module](device.m
 
 A: With firmware v1.4, the device stops detecting tags after the first detection of a matched tag. Reset the device, for instance by reconnecting the **USB** cable. Refer to the [Match tags](match-tags.md) article for details.
 
-**Q: An ISO 11785 tag produces a stream of inbound detection events, and no outbound detection event when it is removed.**
+**Q: There is a delay between a tag entering or leaving the detection area and its detection event.**
 
-A: This is how the device reports ISO 11785 tags: inbound detection events repeat for as long as the tag stays in the detection area, and outbound detection events are reported for EM4001 tags only. Refer to the [Detect tags](detect-tags.md) article for details.
+A: Inbound and outbound detection events are not reported equally fast, because the RFID module signals a tag entering the detection area sooner than a tag leaving it.
+
+- Inbound detection events are reported as soon as the RFID module has read the tag. For EM4001 tags, the timestamp marks the moment the tag entered the detection area. For ISO 11785 tags, it marks the moment the device finished receiving the ID from the RFID module, which is slightly later.
+- Outbound detection events can be reported up to about 1 s after the tag has left. For EM4001 tags, the RFID module keeps signaling that the tag is in range for a short time after it has left. For ISO 11785 tags, the RFID module does not signal that the tag has left, so the device reports the outbound detection event once the tag has not been read for 1 s.
+
+When timing matters, use the timestamp of the inbound detection event. If you need to know precisely when a tag leaves, combine the RFID Reader with a faster sensor at the same location, such as an infrared beam break.
+
+> [!WARNING]
+> **TODO**: Measure the delay of inbound and outbound detection events on the device for both tag types, and replace the approximate figures above. The 1 s for ISO 11785 tags is the timeout in the candidate firmware v1.5 and may change before release.
 
 **Q: The buzzer stays silent, or a TAG DETECTED LED stays off, when a tag is detected.**
 

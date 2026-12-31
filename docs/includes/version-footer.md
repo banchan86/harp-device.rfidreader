@@ -2,4 +2,4 @@
 
 ---
 
-Documentation for release v1.4.0
+Documentation for release v1.5.0

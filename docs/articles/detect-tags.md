@@ -36,9 +36,6 @@ The first number is the ID of the tag, and the second number is the timestamp on
 > [!TIP]
 > For EM4001 tags, the timestamp marks the moment the tag entered the detection area, not the moment the device finished reading its ID.
 
-> [!WARNING]
-> With ISO 11785 tags, the device keeps reporting [`InboundDetectionId`] events for as long as the tag stays in the detection area.
-
 ## Visualize outbound detection events
 
 The RFID Reader reports a tag leaving the detection area as an [`OutboundDetectionId`] event that carries the ID of the tag that left. The workflow below will show you how to filter, decode and visualize the outbound detection events:
@@ -58,12 +55,6 @@ Run the workflow, hold a tag close to the RFID module, then move it away. The vi
 ```
 
 The first number is the ID of the tag that left the detection area, and the second number is the timestamp on the device clock.
-
-> [!WARNING]
-> The device reports [`OutboundDetectionId`] events for EM4001 tags only. No event is reported when an ISO 11785 tag leaves the detection area.
-
-> [!WARNING]
-> **TODO**: The ISO 11785 behavior in the two warnings of this article is tracked in [issue #14](https://github.com/harp-tech/device.rfidreader/issues/14) and may change with a firmware update. Revise both warnings when the issue is resolved.
 
 [!INCLUDE [](../includes/version-footer.md)]
 

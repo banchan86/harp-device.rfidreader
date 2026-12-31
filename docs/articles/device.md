@@ -16,8 +16,7 @@ title: Device
 
 ## Specs
 
-- Carrier frequency: 125 kHz or 134.2 kHz, set by the RFID module
-- Supported tags: EM4001 and compatible (125 kHz), ISO 11785 (134.2 kHz)
+- Supported tags: EM4001 and compatible (125 kHz) or ISO 11785 (134.2 kHz), set by the [RFID module](#rfid-modules)
 - Tag ID: 64-bit unsigned integer
 - Match tag IDs: 4
 - Digital outputs: 1 (5 V logic)
@@ -25,41 +24,42 @@ title: Device
 - Buzzer frequency: 200–15000 Hz
 - Notification duration: 2–65535 ms
 - Timestamp resolution: 32 µs
+- Inbound detection latency: tens of milliseconds
+- Outbound detection latency: up to about 1 s
 - Power supply: 5 V from USB
 - Dimensions: 45 × 26.5 mm (PCB)
 - Mounting holes: 4 holes of 2.6 mm diameter, 32 × 21 mm apart
 
-> [!WARNING]
-> **TODO**: Add the read range for each tag type (glass capsule, button, card) and each RFID module, measured on the device.
+## RFID tags
+
+Implantable glass capsules, buttons, and cards are all compatible with the RFID Reader, provided that the tag type matches the RFID module.
+
+![Compatible tag types](../images/accessory-compatible-tag-types.jpg){width=350}
 
 ## RFID modules
 
-The RFID Reader reads tags through a plug-in RFID module from ID Innovations, which holds the antenna and decodes the tag. The module fitted to the board sets which tags the device can read.
+The RFID Reader reads tags through a plug-in RFID module from ID Innovations, which holds the antenna and decodes the tag. The module fitted to the board sets which type of tags the device can read, as well as the range of the detection.
 
 ![RFID module](../images/device-rfidmodule.jpg){width=200}
 
-| RFID module | Carrier frequency | Supported tags |
-| ----------- | ----------------- | -------------- |
-| ID-12LA | 125 kHz | EM4001 and compatible |
-| ID-xxLA-ISO series | 134.2 kHz | ISO 11785 |
+These are the compatible RFID modules:
 
-> [!WARNING]
-> **TODO**: Confirm which ISO 11785 module models are supported and sold for the RFID Reader. The repository holds the ID-12LA-ISO datasheet, while reports from users mention a larger 38 × 40 mm module.
+| RFID module | Tag type and operating frequency | Footprint | Minimum implant length | Range |
+| ----------- | ------------------------- | --------- | ---------------------- | ----- |
+| ID-12LA | EM4001, 125 kHz | 25 × 26 mm | 12 mm | 3 cm |
+| ID-20LA | EM4001, 125 kHz | 38 × 40 mm | 12 mm | 4 cm |
+| ID-12LA-ISO | ISO 11785, 134.2 kHz | 25 × 26 mm | 8–9 mm | 2 cm |
+| ID-20LA-ISO | ISO 11785, 134.2 kHz | 38 × 40 mm | 8–9 mm | 3 cm |
 
-Tags are available in different shapes. Glass capsules, buttons, and cards are all compatible with the RFID Reader, provided that the tag type matches the RFID module.
-
-![Compatible tag types](../images/accessory-compatible-tag-types.jpg){width=350}
+> [!NOTE]
+> The range figures apply to glass capsule tags with the minimum implant length. Larger implants, button and card tags hold a larger antenna coil, so they can be read from further away.
 
 ## Hardware
 
 | Version | Notes |
 | ------- | ----- |
-| 1.3 | <ul><li>Replaced the USB connector with USB-C</li><li>Replaced obsolete components</li></ul> |
 | 1.2 | <ul><li>Added the digital output</li></ul> |
-| 1.1 | <ul><li>Did not include the digital output</li></ul> |
-
-> [!WARNING]
-> **TODO**: Confirm what changed in hardware v1.1 and v1.2. The only record in the repository is a firmware release note saying that the digital output is not available on v1.1.
+| 1.1 | <ul><li>Initial version</li></ul> |
 
 ## Firmware
 
