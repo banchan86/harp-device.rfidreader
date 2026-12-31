@@ -8,27 +8,27 @@ title: Device
 
 ## Key features
 
-- Reads low-frequency RFID tags through a plug-in RFID module: 125 kHz EM4001 tags or 134.2 kHz ISO 11785 tags.
+- Reads low-frequency passive RFID tags through a plug-in RFID module.
 - Reports the tag ID with a hardware timestamp when a tag enters the detection area, and again when it leaves.
 - Signals each detection with a buzzer and two LEDs, with configurable tone, duration, and blink period.
-- A 5 V digital output can pulse on every detection to trigger external devices.
-- Tag matching limits detection to up to four tag IDs, each with its own output pulse width.
+- Send digital output pulse on every detection to trigger external devices.
+- Filter tag detection by matching tag IDs.
 
 ## Specs
 
 - Supported tags: EM4001 and compatible (125 kHz) or ISO 11785 (134.2 kHz), set by the [RFID module](#rfid-modules)
 - Tag ID: 64-bit unsigned integer
-- Match tag IDs: 4
+- Maximum number of tag ID to match: 4
+- Inbound detection latency: tens of milliseconds (see [timing notes](./errors.md#timing-notes))
+- Outbound detection latency: ~ 1 s (see [timing notes](./errors.md#timing-notes))
 - Digital outputs: 1 (5 V logic)
 - Output pulse width: 1–65534 ms
 - Buzzer frequency: 200–15000 Hz
 - Notification duration: 2–65535 ms
-- Timestamp resolution: 32 µs
-- Inbound detection latency: tens of milliseconds
-- Outbound detection latency: up to about 1 s
 - Power supply: 5 V from USB
 - Dimensions: 45 × 26.5 mm (PCB)
 - Mounting holes: 4 holes of 2.6 mm diameter, 32 × 21 mm apart
+- Timestamp resolution: 32 µs
 
 ## RFID tags
 

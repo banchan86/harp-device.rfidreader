@@ -7,9 +7,3 @@ uid: Harp.RfidReader.HardwareNotificationsTrigger
 :::workflow
 ![Trigger notifications](../workflows/configurenotifications-trigger.bonsai)
 :::
-
-### Alternative: trigger notifications with Timer
-
-:::workflow
-![Alternative: trigger notifications with Timer](../workflows/configurenotifications-timer.bonsai)
-:::
